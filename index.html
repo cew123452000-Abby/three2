@@ -1,0 +1,2564 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="kiln">
+  <title>《空城計》互動智謀學堂 — 國小國語六上第九課</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Core palette (Kiln craft structure + Classical Three Kingdoms theme) */
+      --background: #FDFBF7;
+      --surface-card: #FFFFFF;
+      --surface-container-low: #F4F0EA;
+      --surface-container: #EAE3D7;
+      --surface-container-high: #DFD5C5;
+
+      /* Ink */
+      --on-surface: #1F1A17;
+      --on-surface-variant: #595048;
+
+      /* Rules & borders */
+      --outline: #2B211C;
+      --outline-variant: #D9CFC1;
+
+      /* Accents */
+      --primary: #8B261D;
+      --primary-hover: #721D16;
+      --on-primary: #FDFBF7;
+      --primary-container: #F7EAE8;
+      --on-primary-container: #6E1C15;
+
+      --accent-gold: #D99B26;
+      --gold-ink: #7A5004;
+      --gold-container: #FCF3DF;
+      --on-gold-container: #533603;
+
+      --secondary: #3E5442;
+      --secondary-container: #E8F0E9;
+      --on-secondary-container: #283A2B;
+
+      --tertiary: #8B261D;
+
+      /* Semantic */
+      --positive: #1F6B43;
+      --positive-bg: #E6F4EC;
+      --positive-border: #8DC6A6;
+      --warning: #8A5A00;
+      --warning-bg: #FDF4E1;
+      --error: #B3261E;
+      --error-bg: #FBEAE9;
+      --error-border: #E5A09B;
+      --on-error: #FDFBF7;
+
+      /* Focus */
+      --focus: #8B261D;
+
+      /* Shadows & overlays */
+      --shadow-card: 0 2px 10px rgba(31, 26, 23, 0.05);
+      --shadow-raised: 0 8px 22px rgba(31, 26, 23, 0.09);
+
+      /* Fonts */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', sans-serif;
+      --font-label: 'Noto Sans TC', 'Geist Mono', monospace;
+
+      /* Type scale */
+      --display-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Kiln structural strokes */
+      --rule-sumi-left: 3px solid var(--primary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 400ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Masthead */
+    .masthead {
+      background: var(--surface-card);
+      border: var(--rule-linen);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .masthead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .lesson-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .source-tag {
+      display: inline-flex;
+      align-items: center;
+      background: var(--gold-container);
+      color: var(--on-gold-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--accent-gold);
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .display-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .subtitle {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .seal-stamp {
+      flex-shrink: 0;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      background: var(--primary-container);
+      font-family: var(--font-headline);
+      font-size: 0.875rem;
+      font-weight: 700;
+      padding: 0.5rem 0.375rem;
+      writing-mode: vertical-rl;
+      letter-spacing: 0.12em;
+      border-radius: 0.25rem;
+      user-select: none;
+    }
+
+    /* Overall Progress Strip */
+    .mastery-bar-card {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .progress-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .progress-percent {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .progress-track {
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent-gold));
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .badge-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .mini-medal {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: var(--rounded-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .mini-medal.earned {
+      background: var(--gold-container);
+      border-color: var(--accent-gold);
+      color: var(--on-gold-container);
+    }
+
+    /* Navigation Tabs */
+    .tab-nav-wrap {
+      background: var(--surface-card);
+      border: var(--rule-linen);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+      box-shadow: var(--shadow-card);
+    }
+
+    .tab-list {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-xs);
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-card);
+    }
+
+    .tab-btn .tab-icon {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .tab-btn .tab-text {
+      line-height: 1.25;
+      font-size: 0.8125rem;
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      animation: panelFade var(--dur-short) var(--ease-out);
+    }
+
+    .tab-panel.active {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Shared Section & Card Styles */
+    .section-card {
+      background: var(--surface-card);
+      border: var(--rule-linen);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-desc {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    .washi-callout {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .washi-callout p {
+      margin: 0;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 1.15rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-card);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-gold {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: var(--on-surface);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: var(--gold-container);
+    }
+
+    /* Tab 1: Force comparison & Timeline */
+    .force-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xs);
+    }
+
+    .force-box {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .force-box.wei {
+      border-top: 3px solid var(--outline);
+    }
+
+    .force-box.shu {
+      border-top: 3px solid var(--primary);
+      background: var(--primary-container);
+    }
+
+    .force-num {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .force-bar-track {
+      height: 10px;
+      background: var(--surface-card);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .force-bar-wei {
+      width: 100%;
+      height: 100%;
+      background: var(--outline);
+    }
+
+    .force-bar-shu {
+      width: 3.5%;
+      min-width: 8px;
+      height: 100%;
+      background: var(--primary);
+    }
+
+    .timeline-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .step-node {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+      min-height: 74px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .step-node:hover {
+      background: var(--surface-container);
+    }
+
+    .step-node.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-raised);
+    }
+
+    .step-node.visited:not(.active) {
+      border-color: var(--accent-gold);
+      background: var(--gold-container);
+    }
+
+    .step-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    .step-title {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .story-stage-card {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .stage-illustration {
+      background: var(--surface-card);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .stage-svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+    }
+
+    .stage-caption {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: center;
+    }
+
+    .stage-content {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .stage-kicker {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 0.2rem 0.75rem;
+      border-radius: var(--rounded-full);
+      background: var(--gold-container);
+      color: var(--on-gold-container);
+      border: 1px solid var(--accent-gold);
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+
+    .stage-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--primary);
+    }
+
+    .stage-body {
+      margin: 0;
+      font-size: 1.0625rem;
+      line-height: 1.8;
+    }
+
+    .idiom-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    .idiom-chip {
+      background: var(--surface-card);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--rounded-full);
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+
+    .stage-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+
+    /* Tab 2: Idiom Flip Cards */
+    .vocab-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .input-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .input-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .text-input {
+      min-height: 44px;
+      padding: 0.5rem 0.875rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 1rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .filter-pill {
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .vocab-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-card);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .vocab-card:hover {
+      box-shadow: var(--shadow-raised);
+    }
+
+    .vocab-card.is-flipped {
+      background: var(--surface-card);
+      border-left-color: var(--accent-gold);
+    }
+
+    .vocab-card.is-mastered {
+      border-color: var(--positive-border);
+      border-left-color: var(--positive);
+    }
+
+    .vocab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+
+    .vocab-category {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-card);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .vocab-word {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--primary);
+    }
+
+    .vocab-zhuyin {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      margin-top: 0.15rem;
+    }
+
+    .vocab-back-panel {
+      display: none;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+      animation: panelFade var(--dur-micro) var(--ease-out);
+    }
+
+    .vocab-card.is-flipped .vocab-back-panel {
+      display: grid;
+    }
+
+    .vocab-meaning {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .vocab-example {
+      margin: 0;
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    .vocab-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: auto;
+    }
+
+    .vocab-btn {
+      flex: 1;
+      min-height: 44px;
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .vocab-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .vocab-btn.master-toggle.active {
+      background: var(--positive-bg);
+      border-color: var(--positive-border);
+      color: var(--positive);
+    }
+
+    /* Tab 3: Myth Busters */
+    .myth-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .myth-card {
+      background: var(--surface-card);
+      border: var(--rule-linen);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-card);
+    }
+
+    .myth-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .myth-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .myth-duel {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .duel-side {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .duel-wrong {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+    }
+
+    .duel-right {
+      background: var(--surface-container-low);
+      border: 1px dashed var(--outline-variant);
+    }
+
+    .duel-right.unlocked {
+      background: var(--positive-bg);
+      border: 1px solid var(--positive-border);
+      animation: panelFade var(--dur-short) var(--ease-out);
+    }
+
+    .duel-tag {
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+
+    .duel-wrong .duel-tag { color: var(--error); }
+    .duel-right.unlocked .duel-tag { color: var(--positive); }
+
+    /* Tab 4: Life Scenarios */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .scenario-card {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+
+    .scenario-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .scenario-badge {
+      width: fit-content;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+
+    .scenario-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .choice-stack {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .choice-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .choice-btn:hover {
+      background: var(--gold-container);
+      border-color: var(--accent-gold);
+    }
+
+    .choice-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+
+    .advice-box {
+      display: none;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-card);
+      border-left: 4px solid var(--accent-gold);
+      gap: var(--space-xs);
+    }
+
+    .advice-box.visible {
+      display: grid;
+      animation: panelFade var(--dur-short) var(--ease-out);
+    }
+
+    .advice-box.best {
+      border-left-color: var(--positive);
+      background: var(--positive-bg);
+    }
+
+    .pledge-card {
+      background: var(--gold-container);
+      border: 1px solid var(--accent-gold);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .pledge-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .select-input {
+      min-height: 44px;
+      padding: 0.5rem 2rem 0.5rem 0.875rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      font-size: 1rem;
+      width: 100%;
+    }
+
+    /* Tab 5: Quiz */
+    .quiz-progress-box {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-item {
+      background: var(--surface-card);
+      border: var(--rule-linen);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-card);
+    }
+
+    .quiz-q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .quiz-tag {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+    }
+
+    .quiz-status-badge {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      padding: 0.2rem 0.7rem;
+      border-radius: var(--rounded-full);
+    }
+
+    .quiz-status-badge.correct {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border: 1px solid var(--positive-border);
+    }
+
+    .quiz-status-badge.wrong {
+      background: var(--error-bg);
+      color: var(--error);
+      border: 1px solid var(--error-border);
+    }
+
+    .quiz-stem {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .quiz-opt-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.96875rem;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--gold-container);
+      border-color: var(--accent-gold);
+    }
+
+    .quiz-opt-btn:disabled {
+      cursor: default;
+    }
+
+    .quiz-opt-btn.opt-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+
+    .quiz-opt-btn.opt-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: var(--rounded-full);
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+    }
+
+    .quiz-explain {
+      display: none;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--outline);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+    }
+
+    .quiz-explain.visible {
+      display: grid;
+      gap: var(--space-xs);
+      animation: panelFade var(--dur-short) var(--ease-out);
+    }
+
+    .quiz-explain.is-correct {
+      background: var(--positive-bg);
+      border-left-color: var(--positive);
+    }
+
+    .quiz-explain.is-wrong {
+      background: var(--error-bg);
+      border-left-color: var(--error);
+    }
+
+    /* Tab 6: Report & Summary */
+    .report-hero {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-tile {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: center;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .stat-tile.gold {
+      border-top-color: var(--accent-gold);
+      background: var(--gold-container);
+    }
+
+    .stat-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stat-tile.gold .stat-value {
+      color: var(--on-gold-container);
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .review-item {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--accent-gold);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .review-item h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      color: var(--primary);
+    }
+
+    .review-item p {
+      margin: 0;
+      font-size: 0.9375rem;
+    }
+
+    .inline-toast {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--positive);
+      min-height: 1.25rem;
+    }
+
+    .site-footer {
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .tab-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .story-stage-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm) var(--space-sm) var(--space-xl);
+        gap: var(--space-md);
+      }
+      .masthead, .section-card, .quiz-item, .scenario-card {
+        padding: var(--space-md);
+      }
+      .mastery-bar-card,
+      .vocab-controls,
+      .pledge-row,
+      .force-grid,
+      .myth-duel,
+      .scenario-grid,
+      .report-hero,
+      .review-grid {
+        grid-template-columns: 1fr;
+      }
+      .tab-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .timeline-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .seal-stamp {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Header Masthead -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <div>
+          <div class="kicker-row">
+            <span class="lesson-tag">國小國語六上 · 第九課</span>
+            <span class="source-tag">改寫自《三國演義》</span>
+          </div>
+          <h1 class="display-title">《<em>空城計</em>》互動智謀學堂</h1>
+          <p class="subtitle">一起走進西城縣，看諸葛亮如何不靠刀槍，單憑冷靜與智慧化解危機！</p>
+        </div>
+        <div class="seal-stamp" aria-hidden="true">智謀第九課</div>
+      </div>
+
+      <div class="mastery-bar-card">
+        <div>
+          <div class="progress-meta">
+            <span class="progress-label">我的全課學習進度</span>
+            <span class="progress-percent" id="overall-progress-text">0%（已完成 0 / 5 項任務）</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progressbar">
+            <div class="progress-fill" id="overall-progress-fill"></div>
+          </div>
+        </div>
+        <div class="badge-strip" id="badge-strip" aria-label="學習獎勵勳章">
+          <span class="mini-medal" id="medal-story">📜 情節達人</span>
+          <span class="mini-medal" id="medal-vocab">📖 詞語大師</span>
+          <span class="mini-medal" id="medal-myth">🧠 破迷思家</span>
+          <span class="mini-medal" id="medal-life">⚔️ 生活智者</span>
+          <span class="mini-medal" id="medal-quiz">🎯 智謀挑戰</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 6-Tab Navigation -->
+    <nav class="tab-nav-wrap" aria-label="課程六大學習模組">
+      <div class="tab-list" role="tablist">
+        <button class="tab-btn" role="tab" id="tab-btn-1" aria-selected="true" aria-controls="panel-1" onclick="switchTab(1)">
+          <span class="tab-icon" aria-hidden="true">🌟</span>
+          <span class="tab-text">故事導覽與情節演變</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-btn-2" aria-selected="false" aria-controls="panel-2" onclick="switchTab(2)">
+          <span class="tab-icon" aria-hidden="true">📖</span>
+          <span class="tab-text">課本四字詞語圖鑑</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-btn-3" aria-selected="false" aria-controls="panel-3" onclick="switchTab(3)">
+          <span class="tab-icon" aria-hidden="true">🧠</span>
+          <span class="tab-text">觀念破迷思</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-btn-4" aria-selected="false" aria-controls="panel-4" onclick="switchTab(4)">
+          <span class="tab-icon" aria-hidden="true">⚔️</span>
+          <span class="tab-text">兵法與生活</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-btn-5" aria-selected="false" aria-controls="panel-5" onclick="switchTab(5)">
+          <span class="tab-icon" aria-hidden="true">🎯</span>
+          <span class="tab-text">智謀大挑戰</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-btn-6" aria-selected="false" aria-controls="panel-6" onclick="switchTab(6)">
+          <span class="tab-icon" aria-hidden="true">🏆</span>
+          <span class="tab-text">學習戰報與總複習</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Tab 1: Story & Plot Timeline -->
+    <section class="tab-panel active" id="panel-1" role="tabpanel" aria-labelledby="tab-btn-1">
+      <article class="section-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🌟 故事導覽：1 比 60 的極限對決</h2>
+            <p class="section-desc">先認識西城縣面臨的危機，再點選下方四個時間軸關卡，看孔明一步步化險為夷！</p>
+          </div>
+          <span class="lesson-tag" id="story-progress-badge">已探索 1 / 4 階段</span>
+        </div>
+
+        <div class="washi-callout">
+          <p>當 <strong>2,500 名蜀軍</strong> 面對 <strong>15 萬魏軍</strong> 大軍壓境，兵力懸殊高達 <strong>1 : 60</strong>！諸葛亮如何不靠刀槍，單憑一座大開的城門與一張古琴化險為夷？</p>
+        </div>
+
+        <div class="force-grid" aria-label="兩軍兵力對比">
+          <div class="force-box shu">
+            <span class="stat-label">蜀漢（諸葛亮守西城縣）</span>
+            <div class="force-num">2,500 人</div>
+            <div class="force-bar-track" aria-hidden="true"><div class="force-bar-shu"></div></div>
+            <span class="section-desc">多為文官與少數留守士兵，剛經歷街亭失守。</span>
+          </div>
+          <div class="force-box wei">
+            <span class="stat-label">曹魏（司馬懿率領大軍）</span>
+            <div class="force-num">150,000 人</div>
+            <div class="force-bar-track" aria-hidden="true"><div class="force-bar-wei"></div></div>
+            <span class="section-desc">兵力是蜀軍的 60 倍，浩浩蕩蕩蜂擁而來。</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="section-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">故事情節演變時間軸</h2>
+            <p class="section-desc">依序點選 4 個步驟，觀察城樓內外與人物心理的變化。</p>
+          </div>
+        </div>
+
+        <div class="timeline-steps" role="group" aria-label="故事四階段切換">
+          <button class="step-node active" id="step-btn-0" onclick="selectStoryStep(0)">
+            <span class="step-badge">階段一 · 起因</span>
+            <span class="step-title">局勢危急</span>
+          </button>
+          <button class="step-node" id="step-btn-1" onclick="selectStoryStep(1)">
+            <span class="step-badge">階段二 · 經過一</span>
+            <span class="step-title">雙重布局</span>
+          </button>
+          <button class="step-node" id="step-btn-2" onclick="selectStoryStep(2)">
+            <span class="step-badge">階段三 · 經過二</span>
+            <span class="step-title">心境博弈</span>
+          </button>
+          <button class="step-node" id="step-btn-3" onclick="selectStoryStep(3)">
+            <span class="step-badge">階段四 · 結果</span>
+            <span class="step-title">化險為夷</span>
+          </button>
+        </div>
+
+        <div class="story-stage-card" id="story-stage-display">
+          <div class="stage-illustration" id="story-svg-wrap" aria-hidden="true">
+            <!-- Dynamically rendered SVG stage -->
+          </div>
+          <div class="stage-content">
+            <span class="stage-kicker" id="stage-kicker">起因</span>
+            <h3 class="stage-heading" id="stage-heading">局勢危急：大軍壓境</h3>
+            <p class="stage-body" id="stage-body"></p>
+            <div>
+              <div class="input-label">本階段關鍵詞語：</div>
+              <div class="idiom-chips" id="stage-idioms"></div>
+            </div>
+            <div class="stage-nav-row">
+              <button class="btn" id="btn-prev-step" onclick="stepStory(-1)">← 上一階段</button>
+              <button class="btn btn-primary" id="btn-next-step" onclick="stepStory(1)">下一階段 →</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Tab 2: Vocabulary & Idioms -->
+    <section class="tab-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-btn-2">
+      <article class="section-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">📖 課本四字詞語圖鑑</h2>
+            <p class="section-desc">點擊卡片上的「翻看釋義與例句」即可展開學習，讀懂後別忘了按下「我記住了 ✓」！</p>
+          </div>
+          <span class="lesson-tag" id="vocab-mastery-badge">已掌握 0 / 10 個詞語</span>
+        </div>
+
+        <div class="vocab-controls">
+          <div class="input-group">
+            <label class="input-label" for="vocab-search">搜尋詞語或解釋關鍵字</label>
+            <input class="text-input" id="vocab-search" type="search" oninput="filterVocab()" placeholder="例如：氣定神閒、冷靜、大笑…">
+          </div>
+          <div class="filter-pills" role="group" aria-label="詞語分類篩選">
+            <button class="filter-pill active" id="vfilter-all" onclick="setVocabFilter('all')">全部 (10)</button>
+            <button class="filter-pill" id="vfilter-calm" onclick="setVocabFilter('calm')">冷靜計謀</button>
+            <button class="filter-pill" id="vfilter-panic" onclick="setVocabFilter('panic')">危急心境</button>
+            <button class="filter-pill" id="vfilter-todo" onclick="setVocabFilter('todo')">尚未記住</button>
+          </div>
+        </div>
+
+        <div class="vocab-grid" id="vocab-grid"></div>
+      </article>
+    </section>
+
+    <!-- Tab 3: Myth Busters -->
+    <section class="tab-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-btn-3">
+      <article class="section-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🧠 觀念破迷思：三大學習盲點大對決</h2>
+            <p class="section-desc">讀完《空城計》後，你是不是也有這些疑問呢？點擊「揭開正確觀念」破解迷思！</p>
+          </div>
+          <span class="lesson-tag" id="myth-progress-badge">已破解 0 / 3 大迷思</span>
+        </div>
+
+        <div class="myth-list" id="myth-list"></div>
+      </article>
+    </section>
+
+    <!-- Tab 4: Strategy in Daily Life -->
+    <section class="tab-panel" id="panel-4" role="tabpanel" aria-labelledby="tab-btn-4">
+      <article class="section-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">⚔️ 兵法與生活：把孔明智慧帶進校園</h2>
+            <p class="section-desc">面對生活中的小危機，試著選擇你的應對方式，看看孔明會給你什麼建議！</p>
+          </div>
+          <span class="lesson-tag" id="life-progress-badge">已完成 0 / 2 個情境</span>
+        </div>
+
+        <div class="scenario-grid" id="scenario-grid"></div>
+
+        <div class="pledge-card">
+          <h3 class="scenario-title">📌 我的本週智謀行動目標</h3>
+          <p class="section-desc">選一個這週最想練習的「空城計心理素質」，提醒自己遇事不慌張！</p>
+          <div class="pledge-row">
+            <div class="input-group">
+              <label class="input-label" for="life-pledge-select">選擇我的行動錦囊</label>
+              <select class="select-input" id="life-pledge-select" onchange="saveLifePledge(this.value)">
+                <option value="">請選擇一個本週練習目標…</option>
+                <option value="calm">上台或考試緊張時，先深呼吸三秒保持「氣定神閒」</option>
+                <option value="prep">重要場合前做好準備與備案，養成「以備不時之需」的習慣</option>
+                <option value="flex">遇到突發狀況不「驚慌失措」，冷靜觀察並「靈活變通」</option>
+              </select>
+            </div>
+            <span class="inline-toast" id="pledge-toast" aria-live="polite"></span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Tab 5: Interactive Quiz -->
+    <section class="tab-panel" id="panel-5" role="tabpanel" aria-labelledby="tab-btn-5">
+      <article class="section-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🎯 智謀大挑戰：課文與詞語實戰題庫</h2>
+            <p class="section-desc">共 5 題單選題。點選答案後立即揭曉結果與詳細解析，幫助你避開常見迷思！</p>
+          </div>
+          <button class="btn" onclick="resetQuiz()">🔄 重新挑戰全部題目</button>
+        </div>
+
+        <div class="quiz-progress-box">
+          <div class="progress-meta">
+            <span class="progress-label" id="quiz-progress-label">作答進度：第 0 / 5 題</span>
+            <span class="progress-percent" id="quiz-score-label">目前得分：0 分</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="quiz-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="quiz-list" id="quiz-list"></div>
+
+        <div class="stage-nav-row" id="quiz-finish-cta" style="display: none;">
+          <span class="progress-label">🎉 恭喜完成全部 5 題挑戰！快去看看你的學習戰報吧！</span>
+          <button class="btn btn-primary" onclick="switchTab(6)">前往 🏆 學習戰報與總複習 →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Tab 6: Report & Summary -->
+    <section class="tab-panel" id="panel-6" role="tabpanel" aria-labelledby="tab-btn-6">
+      <article class="section-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🏆 學習戰報與稱號認證</h2>
+            <p class="section-desc">檢視你的「智謀大挑戰」成績與學習成果，不足的地方還可以再回來複習！</p>
+          </div>
+          <button class="btn btn-primary" onclick="resetQuizAndGo()">🔄 再試一次測驗</button>
+        </div>
+
+        <div class="report-hero" id="report-hero">
+          <div class="stat-tile">
+            <span class="stat-label">測驗總得分</span>
+            <div class="stat-value" id="report-score">尚未測驗</div>
+            <span class="section-desc" id="report-answered">已作答 0 / 5 題</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">答對率</span>
+            <div class="stat-value" id="report-accuracy">--%</div>
+            <span class="section-desc" id="report-correct-count">答對 0 題</span>
+          </div>
+          <div class="stat-tile gold">
+            <span class="stat-label">獲得智謀稱號</span>
+            <div class="stat-value" id="report-title">待解鎖</div>
+            <span class="section-desc" id="report-comment">完成智謀大挑戰即可獲得認證稱號！</span>
+          </div>
+        </div>
+
+        <div class="washi-callout" id="report-empty-cta">
+          <p>你還沒完成「智謀大挑戰」的全部 5 題喔！先前往挑戰，就能算出完整答對率並解鎖「神機妙算小孔明」等專屬稱號。</p>
+          <div style="margin-top: var(--space-sm);">
+            <button class="btn btn-primary" onclick="switchTab(5)">前往 🎯 智謀大挑戰</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="section-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">📜 一頁式重點總複習</h2>
+            <p class="section-desc">考前快速複習《空城計》四大核心精華！</p>
+          </div>
+        </div>
+
+        <div class="review-grid">
+          <div class="review-item">
+            <h3>1. 情節起承轉合</h3>
+            <p><strong>起因</strong>：街亭失守，15 萬魏軍蜂擁而來，西城僅 2,500 兵，眾人驚慌失措。<br><strong>經過</strong>：孔明氣定神閒，穩住軍心、大開城門派兵扮百姓灑掃，自己登樓彈琴；司馬懿因知孔明平生謹慎而起疑退兵。<br><strong>結果</strong>：孔明撫掌而笑，說明迫不得已之計，並早已安排關興、張苞伏兵接應。</p>
+          </div>
+          <div class="review-item">
+            <h3>2. 重點四字詞語掌握</h3>
+            <p><strong>危急心境</strong>：蜂擁而來、驚慌失措、驚魂未定、迫不得已。<br><strong>冷靜與智謀</strong>：氣定神閒、旁若無人、以備不時之需、神機妙算、神鬼莫測、撫掌而笑。</p>
+          </div>
+          <div class="review-item">
+            <h3>3. 大我精神與人物賞析</h3>
+            <p>孔明用計是為了保護全城百姓與士兵性命（<strong>大我</strong>），與出於私利的狡猾不同；司馬懿能征善戰、深謀遠慮，卻因太了解孔明謹慎的性格而落入反向心理陷阱。</p>
+          </div>
+          <div class="review-item">
+            <h3>4. 靈活變通與生活應用</h3>
+            <p>空城計並非純靠運氣豪賭，而是結合情報、心理戰與後續伏兵備案。在生活中遇到突發危機，也要練習深呼吸保持「氣定神閒」，並養成「以備不時之需」的好習慣。</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="site-footer">
+      國小國語六上第九課《空城計》自主學習網頁 · 改寫自羅貫中《三國演義》
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // Source Content Data (all strings in backtick literals)
+    // =========================================================================
+    const STORY_STEPS = [
+      {
+        kicker: `階段一 · 起因`,
+        heading: `局勢危急：大軍壓境`,
+        body: `街亭重地失守後，孔明已先將兵馬分批調度出去。此時西城縣內只剩下文官與 2,500 名留守士兵。不料探子緊急回報，魏國名將司馬懿正率領 15 萬大軍朝西城縣「蜂擁而來」！面對 60 倍兵力的懸殊差距，城內眾人嚇得「驚慌失措」。`,
+        idioms: [`蜂擁而來`, `驚慌失措`],
+        caption: `魏軍 15 萬大軍壓境，西城縣危在旦夕`
+      },
+      {
+        kicker: `階段二 · 經過一`,
+        heading: `雙重布局：穩軍心、開空城`,
+        body: `孔明卻「氣定神閒」、臨危不亂。他先下達嚴格軍令：所有將士把旗幟藏好、堅守崗位，不准妄動或大聲說話，違者立即處死——藉此迅速穩住動搖的軍心；接著下令大開四座城門，每門派 20 多名士兵裝扮成百姓低頭灑掃；自己則換上道袍，端坐城樓上薰香彈琴。`,
+        idioms: [`氣定神閒`],
+        caption: `城門大開卻無人把守，城樓傳來悠揚琴聲`
+      },
+      {
+        kicker: `階段三 · 經過二`,
+        heading: `心境博弈：司馬懿一探究竟`,
+        body: `魏軍先鋒到達城下後不敢輕舉妄動，趕緊向司馬懿報告。司馬懿親自騎快馬前來「一探究竟」，只見孔明笑容滿面、沉穩彈琴，城門內外的假百姓「旁若無人」地低頭掃地，心中大起疑心。雖然兒子司馬昭質疑是否故布疑陣，但司馬懿認為「孔明平生謹慎，從不曾冒險」，認定城中必有埋伏，果斷下令大軍朝北方山路撤退。`,
+        idioms: [`旁若無人`, `一探究竟`],
+        caption: `司馬懿端詳城樓琴音，誤判必有埋伏而退兵`
+      },
+      {
+        kicker: `階段四 · 結果`,
+        heading: `化險為夷：伏兵早已備妥`,
+        body: `見兩路魏軍全數撤離，孔明這才「撫掌而笑」。城內將士們「驚魂未定」，不解為何司馬懿帶了十五萬大軍卻不進攻。孔明解釋自己並非愛冒險，實在是兵力太少「迫不得已」才出此計，更告訴大家：早已預先在北方山路安排關興與張苞布下伏兵接應「以備不時之需」。眾人聽後無不折服，讚嘆丞相「神機妙算」、「神鬼莫測」！`,
+        idioms: [`撫掌而笑`, `驚魂未定`, `迫不得已`, `以備不時之需`, `神機妙算`, `神鬼莫測`],
+        caption: `魏軍退入北方山路，孔明早已安排關興、張苞伏兵`
+      }
+    ];
+
+    const VOCAB_DATA = [
+      {
+        id: `v1`,
+        word: `氣定神閒`,
+        zhuyin: `ㄑㄧˋ ㄉㄧㄥˋ ㄕㄣˊ ㄒㄧㄢˊ`,
+        category: `calm`,
+        catLabel: `冷靜計謀`,
+        meaning: `形容人的神態安詳閒適、沉著冷靜，一點也不慌張。`,
+        example: `例句：面對評審一連串的提問，他依然氣定神閒地沉穩回答。（課文：孔明在城樓上氣定神閒地彈琴。）`
+      },
+      {
+        id: `v2`,
+        word: `驚慌失措`,
+        zhuyin: `ㄐㄧㄥ ㄏㄨㄤ ㄕ ㄘㄨㄛˋ`,
+        category: `panic`,
+        catLabel: `危急心境`,
+        meaning: `受到驚嚇而慌張得手足無措，不知道該怎麼應付。`,
+        example: `例句：聽到十五萬魏軍大軍逼近的消息，城中眾人全都嚇得驚慌失措。`
+      },
+      {
+        id: `v3`,
+        word: `旁若無人`,
+        zhuyin: `ㄆㄤˊ ㄖㄨㄛˋ ㄨˊ ㄖㄣˊ`,
+        category: `calm`,
+        catLabel: `冷靜計謀`,
+        meaning: `形容言行舉止自然、毫無顧忌，好像身邊沒有其他人一樣。`,
+        example: `例句：城門內外二十多名假扮百姓的士兵低頭灑掃，旁若無人。`
+      },
+      {
+        id: `v4`,
+        word: `以備不時之需`,
+        zhuyin: `ㄧˇ ㄅㄟˋ ㄅㄨˋ ㄕˊ ㄓ ㄒㄩ`,
+        category: `calm`,
+        catLabel: `冷靜計謀`,
+        meaning: `預先做好準備，用來應付臨時發生或預料之外的需求。`,
+        example: `例句：出門前隨身帶一把折疊傘，可以以備不時之需。（課文：孔明預先安排伏兵，正是以備不時之需。）`
+      },
+      {
+        id: `v5`,
+        word: `神機妙算`,
+        zhuyin: `ㄕㄣˊ ㄐㄧ ㄇㄧㄠˋ ㄙㄨㄢˋ`,
+        category: `calm`,
+        catLabel: `冷靜計謀`,
+        meaning: `神奇的機謀與策略，形容計畫或計謀極為高明、算得十分準確。`,
+        example: `例句：事後將士們知道事情真相，紛紛讚嘆丞相神機妙算。`
+      },
+      {
+        id: `v6`,
+        word: `神鬼莫測`,
+        zhuyin: `ㄕㄣˊ ㄍㄨㄟˇ ㄇㄛˋ ㄘㄜˋ`,
+        category: `calm`,
+        catLabel: `冷靜計謀`,
+        meaning: `連鬼神都無法預先知道或猜測，形容計謀或變化極其高深難料。`,
+        example: `例句：丞相神機妙算，行事真是神鬼莫測呀！`
+      },
+      {
+        id: `v7`,
+        word: `撫掌而笑`,
+        zhuyin: `ㄈㄨˇ ㄓㄤˇ ㄦˊ ㄒㄧㄠˋ`,
+        category: `calm`,
+        catLabel: `冷靜計謀`,
+        meaning: `拍手歡笑，形容心情輕鬆喜悅、胸有成竹的樣子。`,
+        example: `例句：孔明見到兩路魏軍遠遠撤退，這才撫掌而笑。`
+      },
+      {
+        id: `v8`,
+        word: `驚魂未定`,
+        zhuyin: `ㄐㄧㄥ ㄏㄨㄣˊ ㄨㄟˋ ㄉㄧㄥˋ`,
+        category: `panic`,
+        catLabel: `危急心境`,
+        meaning: `受驚嚇的心神還沒有安定下來，形容餘悸猶存。`,
+        example: `例句：魏軍全數撤離後，將士們仍然驚魂未定，不解地詢問丞相。`
+      },
+      {
+        id: `v9`,
+        word: `迫不得已`,
+        zhuyin: `ㄆㄛˋ ㄅㄨˋ ㄉㄜˊ ㄧˇ`,
+        category: `panic`,
+        catLabel: `危急心境`,
+        meaning: `因為環境或情勢所逼，出於無奈，不得不這樣做。`,
+        example: `例句：孔明說：「我絕非想要冒險，實在是情勢危急、迫不得已呀！」`
+      },
+      {
+        id: `v10`,
+        word: `蜂擁而來`,
+        zhuyin: `ㄈㄥ ㄩㄥˇ ㄦˊ ㄌㄞˊ`,
+        category: `panic`,
+        catLabel: `危急心境`,
+        meaning: `像蜂群一樣成群聚集湧過來，形容人數眾多且擁擠前進的氣勢。`,
+        example: `例句：探子回報司馬懿率領十五萬大軍朝西城縣蜂擁而來。`
+      }
+    ];
+
+    const MYTH_DATA = [
+      {
+        id: `m1`,
+        title: `迷思一：騙人就是奸詐？（大我 vs. 小我）`,
+        wrong: `孔明用空城計騙司馬懿，跟寓言故事裡狐狸騙老虎一樣，都是奸詐狡猾的行為？`,
+        right: `不一樣！狐狸欺騙老虎是為了自己的「小我私利」；而孔明在兵力懸殊、退無可退的危急時刻，是為了保護西城縣全城百姓與 2,500 名士兵的性命（大我），迫不得已採取的防禦性心理戰。`
+      },
+      {
+        id: `m2`,
+        title: `迷思二：司馬懿很笨很膽小？（敵我人物賞析）`,
+        wrong: `司馬懿帶著 15 萬大軍，竟然被 2,500 人嚇跑，他一定既膽小又愚蠢？`,
+        right: `正好相反！司馬懿是魏國數一數二的名將、深謀遠慮。他之所以撤退，是因為他「太了解孔明平生謹慎、從不冒險」，看到異常敞開的城門反而中了反向心理陷阱；加上兒子司馬昭在旁的質疑，更襯托出司馬懿多疑謹慎的大將性格。`
+      },
+      {
+        id: `m3`,
+        title: `迷思三：空城計純靠運氣豪賭？（全盤戰略布局）`,
+        wrong: `孔明只是運氣好在賭博，如果魏軍隨便派一個小兵衝進城不就輸了嗎？`,
+        right: `空城計絕不是盲目豪賭！第一，孔明先了解司馬懿的性格才敢用計（掌握情報）；第二，他下嚴令並派人扮百姓演得逼真（嚴密執行）；第三，他早已預先在北方山路安排關興與張苞伏兵接應退路（備案保障），是周全的戰略布局。`
+      }
+    ];
+
+    const SCENARIO_DATA = [
+      {
+        id: `s1`,
+        badge: `校園情境一`,
+        title: `上台演講或說故事比賽，講到一半突然忘詞！`,
+        desc: `台下全班同學和評審老師都在看著你，腦袋突然一片空白，這時你會怎麼做？`,
+        options: [
+          {
+            key: `a`,
+            text: `低頭一直抓頭髮說「對不起我忘了」，然後呆站在台上。`,
+            isBest: false,
+            advice: `這樣會讓自己更加「驚慌失措」喔！就像如果城門裡的士兵自己先慌了，對手就會發現破綻。試著先深呼吸，讓自己穩下來！`
+          },
+          {
+            key: `b`,
+            text: `先深呼吸保持「氣定神閒」，面帶微笑停頓一秒，用自己的話接續重點，或看一眼事先準備的小提示「以備不時之需」。`,
+            isBest: true,
+            advice: `太棒了！這就是孔明的智慧！保持「氣定神閒」才不會讓台下看出你的慌張；而事前準備大綱小抄，更是落實「以備不時之需」的最佳做法。`
+          },
+          {
+            key: `c`,
+            text: `心想完蛋了，直接轉身衝下台放棄比賽。`,
+            isBest: false,
+            advice: `還沒到最後關頭不要輕易放棄！孔明面對 15 萬大軍都沒有逃跑，而是冷靜思考還能做什麼。穩住心情，通常都能順利把後面的內容講完！`
+          }
+        ]
+      },
+      {
+        id: `s2`,
+        badge: `校園情境二`,
+        title: `大隊接力或球類比賽大幅落後，心裡超緊張！`,
+        desc: `距離比賽結束只剩最後幾分鐘，對方分數領先很多，隊友們看起來都有點氣餒，你會怎麼辦？`,
+        options: [
+          {
+            key: `a`,
+            text: `開始責怪隊友失誤，自己急著亂跑亂傳球想一口氣追回來。`,
+            isBest: false,
+            advice: `慌亂只會讓團隊節奏大亂！孔明在危機時第一件事就是下令「堅守崗位」穩住軍心，大家彼此信任冷靜，才有機會發揮實力。`
+          },
+          {
+            key: `b`,
+            text: `大聲鼓勵隊友「不要慌、穩住節奏」，專注做好每一次接棒或傳球，同時觀察對手破綻「靈活變通」找機會得分。`,
+            isBest: true,
+            advice: `這正是優秀小將領的風範！不「驚慌失措」、先穩住團隊軍心，再用冷靜的頭腦觀察戰況「靈活變通」，就算最後不一定逆轉，也能打出最棒的表現！`
+          },
+          {
+            key: `c`,
+            text: `覺得反正贏不了了，乾脆慢慢走完剩餘的時間。`,
+            isBest: false,
+            advice: `比賽沒結束前都有機會！孔明在 1:60 的劣勢下依然積極思考對策，才創造了化險為夷的奇蹟。堅持到最後一刻就是最好的運動家精神！`
+          }
+        ]
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        tag: `第 1 題 · 情節與詞語`,
+        stem: `探子回報司馬懿率領十五萬魏軍大軍朝西城縣「蜂擁而來」，當時城中官兵與百姓的反應為何？`,
+        options: [
+          `覺得魏軍陣容很有趣，開心地打開城門迎接`,
+          `因為兵力懸殊、毫無準備，嚇得「驚慌失措」，不知如何是好`,
+          `全部人立刻「氣定神閒」地拿出古琴一起彈奏`,
+          `紛紛主動衝出城外與魏軍將領單挑`
+        ],
+        correct: 1,
+        explainCorrect: `答對了！當時西城僅剩 2,500 名留守士兵面對 15 萬大軍（1:60），眾人聽到軍隊「蜂擁而來」的消息，自然嚇得「驚慌失措」（驚嚇慌張得不知如何應付）。`,
+        explainWrong: `再想一想喔！選項 A、C、D 都不符合當時 2,500 人面對 15 萬大軍壓境的危急氣氛；「氣定神閒」是孔明的表現，城中眾人一開始其實是嚇得「驚慌失措」。`
+      },
+      {
+        id: `q2`,
+        tag: `第 2 題 · 心理推論與詞語`,
+        stem: `孔明登上城樓，神態「氣定神閒」地薰香彈琴，他主要利用了司馬懿什麼樣的心理？`,
+        options: [
+          `認為司馬懿膽小如鼠，只要聽到琴聲就會嚇跑`,
+          `了解司馬懿深知自己「平生謹慎」，看到空城反而認定必有埋伏`,
+          `知道司馬懿非常熱愛古琴音樂，想邀請他進城喝茶聽曲`,
+          `打算用琴聲當作暗號，通知城內百姓發動奇襲`
+        ],
+        correct: 1,
+        explainCorrect: `答對了！這就是「反向心理戰」的精華：司馬懿絕非膽小，而是太了解孔明「平生謹慎，從不冒險」，所以越是看似毫無防備，司馬懿越懷疑城中必有重兵埋伏！`,
+        explainWrong: `小心落入迷思囉！司馬懿是魏國名將，並非「膽小如鼠」或只是「愛聽音樂」；他退兵是因為太了解孔明平生謹慎，反而不敢進城。`
+      },
+      {
+        id: `q3`,
+        tag: `第 3 題 · 戰略布局與詞語`,
+        stem: `孔明大開四座城門，派士兵裝扮成百姓在門前「旁若無人」地低頭灑掃，這個做法的戰略目的是什麼？`,
+        options: [
+          `因為城門口灰塵太多，趕在大軍抵達前先打掃乾淨`,
+          `展示「毫無戒備、一切如常」的假象，加深司馬懿對埋伏的疑心`,
+          `處罰平常偷懶的士兵掃地，向魏軍展示蜀軍紀律嚴明`,
+          `讓掃地的百姓拿著掃把直接阻擋魏軍馬匹前進`
+        ],
+        correct: 1,
+        explainCorrect: `答對了！「旁若無人」形容神態自然、毫無顧忌。假百姓在十五萬大軍前依然鎮定掃地，讓魏軍覺得太反常了，更加深司馬懿懷疑城內暗藏伏兵的心理！`,
+        explainWrong: `這不是一般的打掃或處罰喔！大軍壓境還派人掃地，是為了營造「一切如常、故意引敵入甕」的假象，讓多疑的司馬懿不敢貿然攻城。`
+      },
+      {
+        id: `q4`,
+        tag: `第 4 題 · 人物心境與迷思辨析`,
+        stem: `魏軍撤退後，城內蜀軍仍「驚魂未定」，孔明卻「撫掌而笑」並向將士說明使用空城計的原因。孔明強調這計策是在什麼情況下使用的？`,
+        options: [
+          `因為他最喜歡冒險刺激，想親自測試司馬懿的膽量`,
+          `在強弱懸殊、情勢危急下「迫不得已」才採取的心理戰，目的是保護全城軍民`,
+          `為了當面嘲笑司馬昭年紀小、不懂兵法`,
+          `純粹靠運氣隨便賭一把，如果輸了也沒關係`
+        ],
+        correct: 1,
+        explainCorrect: `答對了！孔明特別強調自己絕非愛冒險，而是「迫不得已」才出此計。他這麼做是為了守護西城全體軍民的性命（大我），而不是為了個人愛冒險或耍威風。`,
+        explainWrong: `別忘了破迷思單元的重點！孔明不是愛冒險、也不是隨便豪賭，他向將士坦白自己是在兵力懸殊下「迫不得已」才使用空城計。`
+      },
+      {
+        id: `q5`,
+        tag: `第 5 題 · 全盤戰略與細節`,
+        stem: `事後將士們讚嘆孔明「神機妙算」，從課文中哪一個細節最能證明空城計「並非毫無準備的豪賭」？`,
+        options: [
+          `孔明在城樓上準備了許多茶點與水果招待文官`,
+          `孔明早已預先在北方山路安排關興與張苞布下伏兵接應`,
+          `城裡的百姓其實每個人身上都藏著武器準備巷戰`,
+          `司馬昭帶頭衝進城門後發現裡面真的沒有士兵`
+        ],
+        correct: 1,
+        explainCorrect: `答對了！孔明在故事結尾揭示：他早已料到司馬懿退兵會走北方山路，預先安排關興與張苞在該處埋伏接應，做到「以備不時之需」，這證明空城計是有周全備案的戰略！`,
+        explainWrong: `回想一下「結果」這一段的細節喔！城裡當時真的沒有埋伏大量士兵，司馬昭也沒有進城；真正證明孔明早有預備的，是他預先在北方山路安排了關興與張苞伏兵接應。`
+      }
+    ];
+
+    // =========================================================================
+    // Application State & Persistence
+    // =========================================================================
+    const DEFAULT_STATE = {
+      activeTab: 1,
+      currentStep: 0,
+      visitedSteps: [0],
+      flippedVocab: [],
+      masteredVocab: [],
+      unlockedMyths: [],
+      scenarioChoices: {},
+      lifePledge: ``,
+      quizAnswers: {}
+    };
+
+    let appState = cloneDefaultState();
+    let currentVocabFilter = `all`;
+
+    function cloneDefaultState() {
+      return {
+        activeTab: 1,
+        currentStep: 0,
+        visitedSteps: [0],
+        flippedVocab: [],
+        masteredVocab: [],
+        unlockedMyths: [],
+        scenarioChoices: {},
+        lifePledge: ``,
+        quizAnswers: {}
+      };
+    }
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence transport errors safely
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const loaded = await window.notebookAppApi.getAppState();
+          if (loaded && typeof loaded === `object`) {
+            appState = {
+              activeTab: typeof loaded.activeTab === `number` ? loaded.activeTab : 1,
+              currentStep: typeof loaded.currentStep === `number` ? loaded.currentStep : 0,
+              visitedSteps: Array.isArray(loaded.visitedSteps) ? loaded.visitedSteps : [0],
+              flippedVocab: Array.isArray(loaded.flippedVocab) ? loaded.flippedVocab : [],
+              masteredVocab: Array.isArray(loaded.masteredVocab) ? loaded.masteredVocab : [],
+              unlockedMyths: Array.isArray(loaded.unlockedMyths) ? loaded.unlockedMyths : [],
+              scenarioChoices: loaded.scenarioChoices && typeof loaded.scenarioChoices === `object` ? loaded.scenarioChoices : {},
+              lifePledge: typeof loaded.lifePledge === `string` ? loaded.lifePledge : ``,
+              quizAnswers: loaded.quizAnswers && typeof loaded.quizAnswers === `object` ? loaded.quizAnswers : {}
+            };
+          }
+        }
+      } catch (err) {
+        appState = cloneDefaultState();
+      }
+
+      renderAll();
+      switchTab(appState.activeTab, true);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    // =========================================================================
+    // Tab Navigation
+    // =========================================================================
+    function switchTab(tabNum, skipSave) {
+      const safeNum = tabNum >= 1 && tabNum <= 6 ? tabNum : 1;
+      appState.activeTab = safeNum;
+
+      for (let i = 1; i <= 6; i++) {
+        const btn = document.getElementById(`tab-btn-${i}`);
+        const panel = document.getElementById(`panel-${i}`);
+        const isSelected = i === safeNum;
+        if (btn) {
+          btn.setAttribute(`aria-selected`, isSelected ? `true` : `false`);
+        }
+        if (panel) {
+          panel.classList.toggle(`active`, isSelected);
+        }
+      }
+
+      if (safeNum === 6) {
+        renderReport();
+      }
+      if (!skipSave) {
+        saveAppState();
+      }
+    }
+
+    // =========================================================================
+    // Tab 1: Story Timeline & SVG Scene
+    // =========================================================================
+    function selectStoryStep(idx) {
+      if (idx < 0 || idx >= STORY_STEPS.length) return;
+      appState.currentStep = idx;
+      if (!appState.visitedSteps.includes(idx)) {
+        appState.visitedSteps.push(idx);
+      }
+      renderStoryStage();
+      updateOverallProgress();
+      saveAppState();
+    }
+
+    function stepStory(delta) {
+      const next = appState.currentStep + delta;
+      if (next >= 0 && next < STORY_STEPS.length) {
+        selectStoryStep(next);
+      }
+    }
+
+    function renderStorySvg(stepIdx) {
+      const wrap = document.getElementById(`story-svg-wrap`);
+      if (!wrap) return;
+
+      let sceneMarkup = ``;
+      if (stepIdx === 0) {
+        sceneMarkup = `
+          <svg class="stage-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="360" height="200" rx="8" fill="var(--surface-container-low)"/>
+            <rect x="0" y="148" width="360" height="52" fill="var(--surface-container)"/>
+            <path d="M22 148 L22 72 L120 72 L120 148 Z" fill="var(--surface-card)" stroke="var(--outline)" stroke-width="2"/>
+            <path d="M16 72 L71 42 L126 72 Z" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+            <rect x="56" y="108" width="30" height="40" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+            <circle cx="195" cy="135" r="8" fill="var(--outline)"/>
+            <circle cx="220" cy="132" r="9" fill="var(--outline)"/>
+            <circle cx="248" cy="135" r="8" fill="var(--outline)"/>
+            <circle cx="275" cy="131" r="10" fill="var(--outline)"/>
+            <circle cx="305" cy="134" r="9" fill="var(--outline)"/>
+            <path d="M210 112 L210 82 L236 90 L210 98" fill="var(--accent-gold)" stroke="var(--outline)" stroke-width="1.5"/>
+            <path d="M268 108 L268 74 L298 83 L268 92" fill="var(--accent-gold)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="71" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">西城 2,500 兵</text>
+            <text x="260" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="var(--outline)">魏軍 15 萬蜂擁而來</text>
+          </svg>
+        `;
+      } else if (stepIdx === 1) {
+        sceneMarkup = `
+          <svg class="stage-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="360" height="200" rx="8" fill="var(--surface-container-low)"/>
+            <rect x="0" y="152" width="360" height="48" fill="var(--surface-container)"/>
+            <rect x="75" y="76" width="210" height="76" fill="var(--surface-card)" stroke="var(--outline)" stroke-width="2"/>
+            <path d="M62 76 L180 30 L298 76 Z" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+            <rect x="150" y="102" width="60" height="50" fill="var(--background)" stroke="var(--primary)" stroke-width="2.5"/>
+            <text x="180" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">城門大開</text>
+            <circle cx="180" cy="58" r="8" fill="var(--on-surface)"/>
+            <line x1="162" y1="68" x2="198" y2="68" stroke="var(--accent-gold)" stroke-width="4" stroke-linecap="round"/>
+            <text x="180" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">孔明氣定神閒彈琴</text>
+            <circle cx="115" cy="138" r="6" fill="var(--secondary)"/>
+            <line x1="115" y1="144" x2="128" y2="152" stroke="var(--gold-ink)" stroke-width="2"/>
+            <circle cx="245" cy="138" r="6" fill="var(--secondary)"/>
+            <line x1="245" y1="144" x2="232" y2="152" stroke="var(--gold-ink)" stroke-width="2"/>
+            <text x="180" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="var(--secondary)">士兵扮百姓低頭灑掃</text>
+          </svg>
+        `;
+      } else if (stepIdx === 2) {
+        sceneMarkup = `
+          <svg class="stage-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/>
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="360" height="200" rx="8" fill="var(--surface-container-low)"/>
+            <rect x="0" y="150" width="360" height="50" fill="var(--surface-container)"/>
+            <rect x="28" y="68" width="110" height="82" fill="var(--surface-card)" stroke="var(--outline)" stroke-width="2"/>
+            <path d="M20 68 L83 34 L146 68 Z" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+            <rect x="66" y="106" width="34" height="44" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+            <path d="M148 56 Q170 42 188 52" fill="none" stroke="var(--accent-gold)" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <circle cx="242" cy="116" r="14" fill="var(--outline)"/>
+            <rect x="225" y="76" width="60" height="26" rx="12" fill="var(--surface-card)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="255" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">有伏兵？</text>
+            <path d="M262 132 L322 132" stroke="var(--primary)" stroke-width="3" marker-end="url(#arrow)"/>
+            <text x="83" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">旁若無人灑掃</text>
+            <text x="260" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="var(--outline)">司馬懿起疑下令撤退</text>
+          </svg>
+        `;
+      } else {
+        sceneMarkup = `
+          <svg class="stage-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="360" height="200" rx="8" fill="var(--surface-container-low)"/>
+            <path d="M0 155 Q90 100 180 140 Q270 95 360 155 L360 200 L0 200 Z" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2"/>
+            <rect x="42" y="90" width="90" height="62" fill="var(--surface-card)" stroke="var(--outline)" stroke-width="2"/>
+            <path d="M34 90 L87 56 L140 90 Z" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="87" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">孔明撫掌而笑</text>
+            <rect x="195" y="64" width="136" height="44" rx="8" fill="var(--gold-container)" stroke="var(--accent-gold)" stroke-width="2"/>
+            <text x="263" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-gold-container)">北方山路已安排</text>
+            <text x="263" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">關興、張苞伏兵接應</text>
+            <text x="180" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="var(--positive)">眾將士驚嘆：丞相神機妙算！</text>
+          </svg>
+        `;
+      }
+
+      wrap.innerHTML = sceneMarkup + `<div class="stage-caption" id="stage-caption"></div>`;
+      const cap = document.getElementById(`stage-caption`);
+      if (cap) cap.textContent = STORY_STEPS[stepIdx].caption;
+    }
+
+    function renderStoryStage() {
+      const idx = appState.currentStep;
+      const step = STORY_STEPS[idx];
+      if (!step) return;
+
+      for (let i = 0; i < STORY_STEPS.length; i++) {
+        const node = document.getElementById(`step-btn-${i}`);
+        if (!node) continue;
+        node.classList.toggle(`active`, i === idx);
+        node.classList.toggle(`visited`, appState.visitedSteps.includes(i));
+      }
+
+      const kickerEl = document.getElementById(`stage-kicker`);
+      const headingEl = document.getElementById(`stage-heading`);
+      const bodyEl = document.getElementById(`stage-body`);
+      const idiomsEl = document.getElementById(`stage-idioms`);
+      const badgeEl = document.getElementById(`story-progress-badge`);
+      const prevBtn = document.getElementById(`btn-prev-step`);
+      const nextBtn = document.getElementById(`btn-next-step`);
+
+      if (kickerEl) kickerEl.textContent = step.kicker;
+      if (headingEl) headingEl.textContent = step.heading;
+      if (bodyEl) bodyEl.textContent = step.body;
+      if (idiomsEl) {
+        idiomsEl.innerHTML = step.idioms.map(function (w) {
+          return `<span class="idiom-chip">${w}</span>`;
+        }).join(``);
+      }
+      if (badgeEl) {
+        badgeEl.textContent = `已探索 ${appState.visitedSteps.length} / ${STORY_STEPS.length} 階段`;
+      }
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) {
+        nextBtn.disabled = idx === STORY_STEPS.length - 1;
+        nextBtn.textContent = idx === STORY_STEPS.length - 1 ? `已到最後階段 ✓` : `下一階段 →`;
+      }
+
+      renderStorySvg(idx);
+    }
+
+    // =========================================================================
+    // Tab 2: Vocabulary Flashcards
+    // =========================================================================
+    function setVocabFilter(filterKey) {
+      currentVocabFilter = filterKey;
+      const keys = [`all`, `calm`, `panic`, `todo`];
+      keys.forEach(function (k) {
+        const pill = document.getElementById(`vfilter-${k}`);
+        if (pill) pill.classList.toggle(`active`, k === filterKey);
+      });
+      renderVocab();
+    }
+
+    function filterVocab() {
+      renderVocab();
+    }
+
+    function toggleVocabFlip(id) {
+      const idx = appState.flippedVocab.indexOf(id);
+      if (idx === -1) {
+        appState.flippedVocab.push(id);
+      } else {
+        appState.flippedVocab.splice(idx, 1);
+      }
+      renderVocab();
+      saveAppState();
+    }
+
+    function toggleVocabMastery(id) {
+      const idx = appState.masteredVocab.indexOf(id);
+      if (idx === -1) {
+        appState.masteredVocab.push(id);
+        if (!appState.flippedVocab.includes(id)) {
+          appState.flippedVocab.push(id);
+        }
+      } else {
+        appState.masteredVocab.splice(idx, 1);
+      }
+      renderVocab();
+      updateOverallProgress();
+      saveAppState();
+    }
+
+    function renderVocab() {
+      const grid = document.getElementById(`vocab-grid`);
+      const badge = document.getElementById(`vocab-mastery-badge`);
+      const searchEl = document.getElementById(`vocab-search`);
+      if (!grid) return;
+
+      const query = searchEl ? searchEl.value.trim() : ``;
+
+      const filtered = VOCAB_DATA.filter(function (item) {
+        const isMastered = appState.masteredVocab.includes(item.id);
+        if (currentVocabFilter === `calm` && item.category !== `calm`) return false;
+        if (currentVocabFilter === `panic` && item.category !== `panic`) return false;
+        if (currentVocabFilter === `todo` && isMastered) return false;
+        if (query) {
+          const haystack = `${item.word} ${item.meaning} ${item.example}`;
+          if (!haystack.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (badge) {
+        badge.textContent = `已掌握 ${appState.masteredVocab.length} / ${VOCAB_DATA.length} 個詞語`;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="washi-callout"><p>找不到符合條件的詞語。試著清除搜尋字或切換成「全部 (10)」分類看看！</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function (item) {
+        const isFlipped = appState.flippedVocab.includes(item.id);
+        const isMastered = appState.masteredVocab.includes(item.id);
+        return `
+          <div class="vocab-card ${isFlipped ? `is-flipped` : ``} ${isMastered ? `is-mastered` : ``}">
+            <div class="vocab-top">
+              <div>
+                <h3 class="vocab-word">${item.word}</h3>
+                <div class="vocab-zhuyin">${item.zhuyin}</div>
+              </div>
+              <span class="vocab-category">${item.catLabel}</span>
+            </div>
+            <div class="vocab-back-panel">
+              <p class="vocab-meaning"><strong>釋義：</strong>${item.meaning}</p>
+              <p class="vocab-example">${item.example}</p>
+            </div>
+            <div class="vocab-actions">
+              <button class="vocab-btn" onclick="toggleVocabFlip('${item.id}')" aria-expanded="${isFlipped ? `true` : `false`}">
+                ${isFlipped ? `收起解釋 ▲` : `翻看釋義與例句 ▼`}
+              </button>
+              <button class="vocab-btn master-toggle ${isMastered ? `active` : ``}" onclick="toggleVocabMastery('${item.id}')" aria-pressed="${isMastered ? `true` : `false`}">
+                ${isMastered ? `已記住 ✓` : `標記記住`}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // Tab 3: Myth Busters
+    // =========================================================================
+    function unlockMyth(id) {
+      if (!appState.unlockedMyths.includes(id)) {
+        appState.unlockedMyths.push(id);
+      }
+      renderMyths();
+      updateOverallProgress();
+      saveAppState();
+    }
+
+    function renderMyths() {
+      const container = document.getElementById(`myth-list`);
+      const badge = document.getElementById(`myth-progress-badge`);
+      if (!container) return;
+
+      if (badge) {
+        badge.textContent = `已破解 ${appState.unlockedMyths.length} / ${MYTH_DATA.length} 大迷思`;
+      }
+
+      container.innerHTML = MYTH_DATA.map(function (m) {
+        const unlocked = appState.unlockedMyths.includes(m.id);
+        return `
+          <div class="myth-card">
+            <div class="myth-header">
+              <h3 class="myth-title">${m.title}</h3>
+              <button class="btn ${unlocked ? `` : `btn-primary`}" onclick="unlockMyth('${m.id}')" ${unlocked ? `disabled` : ``}>
+                ${unlocked ? `✓ 已成功破解` : `🔍 揭開正確觀念`}
+              </button>
+            </div>
+            <div class="myth-duel">
+              <div class="duel-side duel-wrong">
+                <span class="duel-tag">❌ 常見迷思</span>
+                <p style="margin:0;">${m.wrong}</p>
+              </div>
+              <div class="duel-side duel-right ${unlocked ? `unlocked` : ``}">
+                <span class="duel-tag">${unlocked ? `⭕ 正確觀念澄清` : `🔒 等待破解`}</span>
+                <p style="margin:0;">${unlocked ? m.right : `點擊上方「揭開正確觀念」按鈕，看看課文與歷史背後真正的理由！`}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // Tab 4: Strategy in Daily Life
+    // =========================================================================
+    function selectScenarioOption(scenarioId, optionKey) {
+      appState.scenarioChoices[scenarioId] = optionKey;
+      renderScenarios();
+      updateOverallProgress();
+      saveAppState();
+    }
+
+    function saveLifePledge(val) {
+      appState.lifePledge = val;
+      const toast = document.getElementById(`pledge-toast`);
+      if (toast) {
+        toast.textContent = val ? `✓ 已記下你的智謀目標！` : ``;
+      }
+      saveAppState();
+    }
+
+    function renderScenarios() {
+      const grid = document.getElementById(`scenario-grid`);
+      const badge = document.getElementById(`life-progress-badge`);
+      const selectEl = document.getElementById(`life-pledge-select`);
+      if (!grid) return;
+
+      const completedCount = SCENARIO_DATA.filter(function (s) {
+        return Boolean(appState.scenarioChoices[s.id]);
+      }).length;
+
+      if (badge) {
+        badge.textContent = `已完成 ${completedCount} / ${SCENARIO_DATA.length} 個情境`;
+      }
+      if (selectEl) {
+        selectEl.value = appState.lifePledge || ``;
+      }
+
+      grid.innerHTML = SCENARIO_DATA.map(function (s) {
+        const chosenKey = appState.scenarioChoices[s.id];
+        const chosenOpt = s.options.find(function (o) { return o.key === chosenKey; });
+
+        const optionsHtml = s.options.map(function (opt) {
+          const isSelected = chosenKey === opt.key;
+          return `
+            <button class="choice-btn ${isSelected ? `selected` : ``}" onclick="selectScenarioOption('${s.id}', '${opt.key}')">
+              ${opt.text}
+            </button>
+          `;
+        }).join(``);
+
+        return `
+          <div class="scenario-card">
+            <div class="scenario-head">
+              <span class="scenario-badge">${s.badge}</span>
+              <h3 class="scenario-title">${s.title}</h3>
+              <p class="section-desc" style="margin:0;">${s.desc}</p>
+            </div>
+            <div class="choice-stack">
+              ${optionsHtml}
+            </div>
+            <div class="advice-box ${chosenOpt ? `visible` : ``} ${chosenOpt && chosenOpt.isBest ? `best` : ``}">
+              <strong>${chosenOpt && chosenOpt.isBest ? `🌟 孔明錦囊：太棒的應對！` : `💡 孔明小提醒：再想想看！`}</strong>
+              <p style="margin:0;">${chosenOpt ? chosenOpt.advice : ``}</p>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // Tab 5: Interactive Quiz
+    // =========================================================================
+    function answerQuiz(qId, optIndex) {
+      if (appState.quizAnswers[qId] !== undefined) return;
+      appState.quizAnswers[qId] = optIndex;
+      renderQuiz();
+      updateOverallProgress();
+      saveAppState();
+    }
+
+    function resetQuiz() {
+      appState.quizAnswers = {};
+      renderQuiz();
+      renderReport();
+      updateOverallProgress();
+      saveAppState();
+    }
+
+    function resetQuizAndGo() {
+      resetQuiz();
+      switchTab(5);
+    }
+
+    function getQuizStats() {
+      let answered = 0;
+      let correct = 0;
+      QUIZ_DATA.forEach(function (q) {
+        const ans = appState.quizAnswers[q.id];
+        if (ans !== undefined) {
+          answered += 1;
+          if (ans === q.correct) correct += 1;
+        }
+      });
+      const score = correct * 20;
+      const accuracy = answered > 0 ? Math.round((correct / QUIZ_DATA.length) * 100) : 0;
+      return { answered, correct, total: QUIZ_DATA.length, score, accuracy };
+    }
+
+    function renderQuiz() {
+      const list = document.getElementById(`quiz-list`);
+      const progLabel = document.getElementById(`quiz-progress-label`);
+      const scoreLabel = document.getElementById(`quiz-score-label`);
+      const progFill = document.getElementById(`quiz-progress-fill`);
+      const cta = document.getElementById(`quiz-finish-cta`);
+      if (!list) return;
+
+      const stats = getQuizStats();
+      if (progLabel) progLabel.textContent = `作答進度：第 ${stats.answered} / ${stats.total} 題`;
+      if (scoreLabel) scoreLabel.textContent = `目前得分：${stats.score} 分`;
+      if (progFill) progFill.style.width = `${(stats.answered / stats.total) * 100}%`;
+      if (cta) cta.style.display = stats.answered === stats.total ? `flex` : `none`;
+
+      const letters = [`A`, `B`, `C`, `D`];
+
+      list.innerHTML = QUIZ_DATA.map(function (q) {
+        const userAns = appState.quizAnswers[q.id];
+        const isAnswered = userAns !== undefined;
+        const isCorrect = isAnswered && userAns === q.correct;
+
+        let badgeHtml = ``;
+        if (isAnswered) {
+          badgeHtml = isCorrect
+            ? `<span class="quiz-status-badge correct">🟢 正確</span>`
+            : `<span class="quiz-status-badge wrong">🔴 錯誤</span>`;
+        }
+
+        const optsHtml = q.options.map(function (optText, i) {
+          let cls = ``;
+          if (isAnswered) {
+            if (i === q.correct) cls = `opt-correct`;
+            else if (i === userAns) cls = `opt-wrong`;
+          }
+          return `
+            <button class="quiz-opt-btn ${cls}" onclick="answerQuiz('${q.id}', ${i})" ${isAnswered ? `disabled` : ``}>
+              <span class="opt-letter">${letters[i]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join(``);
+
+        return `
+          <div class="quiz-item">
+            <div class="quiz-q-header">
+              <span class="quiz-tag">${q.tag}</span>
+              ${badgeHtml}
+            </div>
+            <h3 class="quiz-stem">${q.stem}</h3>
+            <div class="quiz-options">
+              ${optsHtml}
+            </div>
+            <div class="quiz-explain ${isAnswered ? `visible` : ``} ${isAnswered ? (isCorrect ? `is-correct` : `is-wrong`) : ``}">
+              <strong>${isCorrect ? `✓ 解析說明` : `✕ 正確答案是 ${letters[q.correct]}｜解析與迷思提醒`}</strong>
+              <p style="margin:0;">${isCorrect ? q.explainCorrect : `${q.explainCorrect} ${q.explainWrong}`}</p>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // Tab 6: Report & Overall Progress
+    // =========================================================================
+    function renderReport() {
+      const stats = getQuizStats();
+      const scoreEl = document.getElementById(`report-score`);
+      const answeredEl = document.getElementById(`report-answered`);
+      const accEl = document.getElementById(`report-accuracy`);
+      const correctEl = document.getElementById(`report-correct-count`);
+      const titleEl = document.getElementById(`report-title`);
+      const commentEl = document.getElementById(`report-comment`);
+      const emptyCta = document.getElementById(`report-empty-cta`);
+
+      if (answeredEl) answeredEl.textContent = `已作答 ${stats.answered} / ${stats.total} 題`;
+      if (correctEl) correctEl.textContent = `答對 ${stats.correct} 題`;
+
+      if (stats.answered === 0) {
+        if (scoreEl) scoreEl.textContent = `尚未測驗`;
+        if (accEl) accEl.textContent = `--%`;
+        if (titleEl) titleEl.textContent = `待解鎖`;
+        if (commentEl) commentEl.textContent = `完成智謀大挑戰即可獲得認證稱號！`;
+        if (emptyCta) emptyCta.style.display = `block`;
+        return;
+      }
+
+      if (emptyCta) emptyCta.style.display = stats.answered < stats.total ? `block` : `none`;
+      if (scoreEl) scoreEl.textContent = `${stats.score} 分`;
+      if (accEl) accEl.textContent = `${stats.accuracy}%`;
+
+      let rankTitle = `潛心修練小書生`;
+      let rankComment = `已經踏出第一步了！再複習一次情節時間軸與詞語圖鑑，就能大幅進步喔！`;
+
+      if (stats.score === 100) {
+        rankTitle = `神機妙算小孔明`;
+        rankComment = `太厲害了！你完全掌握了課文情節、四字詞語與背後的人物心理戰！`;
+      } else if (stats.score >= 80) {
+        rankTitle = `隨機應變小將領`;
+        rankComment = `表現非常優秀！只差一點點就滿分了，快檢查錯題解析再挑戰一次吧！`;
+      } else if (stats.score >= 60) {
+        rankTitle = `臨危不亂小謀士`;
+        rankComment = `觀念還不錯喔！建議先逛逛「觀念破迷思」與「詞語圖鑑」，分數一定會更上一層樓！`;
+      }
+
+      if (titleEl) titleEl.textContent = rankTitle;
+      if (commentEl) commentEl.textContent = rankComment;
+    }
+
+    function updateOverallProgress() {
+      const storyDone = appState.visitedSteps.length >= STORY_STEPS.length;
+      const vocabDone = appState.masteredVocab.length >= VOCAB_DATA.length;
+      const mythDone = appState.unlockedMyths.length >= MYTH_DATA.length;
+      const lifeDone = SCENARIO_DATA.every(function (s) { return Boolean(appState.scenarioChoices[s.id]); });
+      const quizStats = getQuizStats();
+      const quizDone = quizStats.answered >= quizStats.total;
+
+      const completedTasks = [storyDone, vocabDone, mythDone, lifeDone, quizDone].filter(Boolean).length;
+      const pct = Math.round((completedTasks / 5) * 100);
+
+      const textEl = document.getElementById(`overall-progress-text`);
+      const fillEl = document.getElementById(`overall-progress-fill`);
+      const barEl = document.getElementById(`overall-progressbar`);
+
+      if (textEl) textEl.textContent = `${pct}%（已完成 ${completedTasks} / 5 項任務）`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (barEl) barEl.setAttribute(`aria-valuenow`, String(pct));
+
+      const mStory = document.getElementById(`medal-story`);
+      const mVocab = document.getElementById(`medal-vocab`);
+      const mMyth = document.getElementById(`medal-myth`);
+      const mLife = document.getElementById(`medal-life`);
+      const mQuiz = document.getElementById(`medal-quiz`);
+
+      if (mStory) mStory.classList.toggle(`earned`, storyDone);
+      if (mVocab) mVocab.classList.toggle(`earned`, vocabDone);
+      if (mMyth) mMyth.classList.toggle(`earned`, mythDone);
+      if (mLife) mLife.classList.toggle(`earned`, lifeDone);
+      if (mQuiz) mQuiz.classList.toggle(`earned`, quizDone);
+    }
+
+    function renderAll() {
+      renderStoryStage();
+      renderVocab();
+      renderMyths();
+      renderScenarios();
+      renderQuiz();
+      renderReport();
+      updateOverallProgress();
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
